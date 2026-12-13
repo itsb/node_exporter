@@ -133,10 +133,6 @@ jobs:
             docker push "$IMAGE_NAME:$version-$arch"
           done
           docker buildx imagetools create \
-            --annotation "index:org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
-            --annotation "index:org.opencontainers.image.description=node_exporter with an opt-in PCI class include filter" \
-            --annotation "index:org.opencontainers.image.version=$version" \
-            --annotation "index:org.opencontainers.image.revision=$GITHUB_SHA" \
             --tag "$IMAGE_NAME:$version" \
             --tag "$IMAGE_NAME:sha-$GITHUB_SHA" \
             "$IMAGE_NAME:$version-amd64" "$IMAGE_NAME:$version-arm64"
