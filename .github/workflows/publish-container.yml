@@ -38,7 +38,9 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-go@4a3601121dd01d1626a1e23e37211e3254c1c06c # v6.4.0
         with:
-          go-version: 1.26.x
+          go-version: 1.27.5
+      - name: Check source for known vulnerabilities
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
       - name: Run upstream tests and vet
         run: |
           make unused
@@ -74,6 +76,10 @@ jobs:
             --label "org.opencontainers.image.revision=$GITHUB_SHA" \
             --label "org.opencontainers.image.created=$created" \
             -t "node-exporter-test:$ARCH" .
+      - name: Check the built binary for known vulnerabilities
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 -mode=binary ".build/linux-$ARCH/node_exporter"
       - name: Test the built container
         env:
           ARCH: ${{ matrix.arch }}
